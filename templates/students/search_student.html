@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Search Student</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <h1>🔍 Search Student</h1>
+
+    <form method="POST">
+
+        <input type="text" name="keyword" placeholder="Enter Name / Roll No / Admission No" required>
+
+        <button>
+
+            Search
+
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="{{ url_for('dashboard.dashboard') }}">
+
+        🏠 Dashboard
+
+    </a>
+
+    <br><br>
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+
+            <th>Admission No</th>
+
+            <th>Roll No</th>
+
+            <th>Name</th>
+
+            <th>Class</th>
+
+            <th>Section</th>
+
+            <th>Phone</th>
+
+        </tr>
+
+        {% for student in students %}
+
+        <tr>
+
+            <td>{{ student.admission_no }}</td>
+
+            <td>{{ student.roll_no }}</td>
+
+            <td>{{ student.student_name }}</td>
+
+            <td>{{ student.class_name }}</td>
+
+            <td>{{ student.section }}</td>
+
+            <td>{{ student.phone }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</body>
+
+</html>

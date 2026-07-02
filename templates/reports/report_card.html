@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Student Report Card</title>
+
+</head>
+
+<body>
+
+    <center>
+
+        <h1>Z.P.H.S NAGARDONA</h1>
+
+        <h2>STUDENT REPORT CARD</h2>
+
+    </center>
+
+    <hr>
+
+    <h3>Student Information</h3>
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+            <td>Admission No</td>
+            <td>{{ student.admission_no }}</td>
+        </tr>
+
+        <tr>
+            <td>Roll No</td>
+            <td>{{ student.roll_no }}</td>
+        </tr>
+
+        <tr>
+            <td>Student Name</td>
+            <td>{{ student.student_name }}</td>
+        </tr>
+
+        <tr>
+            <td>Father Name</td>
+            <td>{{ student.father_name }}</td>
+        </tr>
+
+        <tr>
+            <td>Mother Name</td>
+            <td>{{ student.mother_name }}</td>
+        </tr>
+
+        <tr>
+            <td>Class</td>
+            <td>{{ student.class_name }}</td>
+        </tr>
+
+        <tr>
+            <td>Section</td>
+            <td>{{ student.section }}</td>
+        </tr>
+
+    </table>
+
+    <br>
+
+    <h3>Subject Marks</h3>
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+
+            <th>Subject</th>
+
+            <th>Marks</th>
+
+        </tr>
+
+        <tr>
+
+            <td>Telugu</td>
+
+            <td>{{ student.marks.telugu }}</td>
+
+        </tr>
+
+        <tr>
+
+            <td>Hindi</td>
+
+            <td>{{ student.marks.hindi }}</td>
+
+        </tr>
+
+        <tr>
+
+            <td>English</td>
+
+            <td>{{ student.marks.english }}</td>
+
+        </tr>
+
+        <tr>
+
+            <td>Maths</td>
+
+            <td>{{ student.marks.maths }}</td>
+
+        </tr>
+
+        <tr>
+
+            <td>Science</td>
+
+            <td>{{ student.marks.science }}</td>
+
+        </tr>
+
+        <tr>
+
+            <td>Social</td>
+
+            <td>{{ student.marks.social }}</td>
+
+        </tr>
+
+        <tr>
+
+            <th>Total</th>
+
+            <th>{{ student.marks.total }}</th>
+
+        </tr>
+
+        <tr>
+
+            <th>Percentage</th>
+
+            <th>{{ student.marks.percentage }}%</th>
+
+        </tr>
+
+        <tr>
+
+            <th>Grade</th>
+
+            <th>{{ student.marks.grade }}</th>
+
+        </tr>
+
+        <tr>
+
+            <th>Result</th>
+
+            <th>{{ student.marks.result }}</th>
+
+        </tr>
+
+    </table>
+
+    <br><br>
+
+    <button type="button" id="printBtn">
+        🖨 Print Report Card
+    </button>
+
+    <script>
+        document.getElementById("printBtn").addEventListener("click", function () {
+            alert("Button Clicked");
+            window.print();
+        });
+    </script>
+
+    <br><br>
+
+    <a href="{{ url_for('marks.view_marks_students') }}">
+
+        ⬅ Back
+
+    </a>
+
+</body>
+
+</html>

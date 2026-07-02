@@ -1,0 +1,321 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="page-title mb-4">
+
+        <h2>
+
+            <i class="bi bi-speedometer2"></i>
+
+            Dashboard
+
+        </h2>
+
+        <p>
+
+            Welcome to Z.P.H.S. Nagardona Student Management System
+
+        </p>
+
+    </div>
+    <div class="section-title">
+
+        <h3>Summary Cards</h3>
+
+        <div class="title-line"></div>
+
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="row">
+
+        <div class="col-md-3 mb-3">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-people-fill display-5 text-primary"></i>
+
+                    <h5 class="mt-2">Total Students</h5>
+
+                    <h2>{{ total_students }}</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3 mb-3">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-pencil-square display-5 text-success"></i>
+
+                    <h5 class="mt-2">Marks Entered</h5>
+
+                    <h2>{{ marks_entered }}</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3 mb-3">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-check-circle-fill display-5 text-success"></i>
+
+                    <h5 class="mt-2">Pass Students</h5>
+
+                    <h2>{{ pass_students }}</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3 mb-3">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-x-circle-fill display-5 text-danger"></i>
+
+                    <h5 class="mt-2">Fail Students</h5>
+
+                    <h2>{{ fail_students }}</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ============================= -->
+    <!-- Class-wise Students -->
+    <!-- ============================= -->
+
+    <div class="mt-5">
+
+        <div class="section-title">
+
+            <div class="section-title">
+
+                <h3>
+
+                    <i class="bi bi-book-half"></i>
+
+                    Class-wise Students
+
+                </h3>
+
+                <div class="title-line"></div>
+
+            </div>
+
+            <div class="title-line"></div>
+
+        </div>
+
+        <div class="row g-3">
+
+            {% for class_name, count in class_counts.items() %}
+
+            <div class="col-lg-3 col-md-4 col-sm-6">
+
+                <a href="{{ url_for('student.class_students', class_name=class_name) }}" class="text-decoration-none">
+
+                    <div class="class-button shadow-sm">
+
+                        <div>
+
+                            <i class="bi bi-book-fill text-primary fs-3"></i>
+
+                        </div>
+
+                        <div class="flex-grow-1 ms-3">
+
+                            <h5 class="mb-0">
+
+                                Class {{ class_name }}
+
+                            </h5>
+
+                        </div>
+
+                        <div class="student-count">
+
+                            {{ count }}
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <!-- ================= QUICK ACTIONS ================= -->
+
+    <div class="quick-actions mt-4">
+
+        <h4 class="mb-4">
+
+            <i class="bi bi-lightning-charge-fill text-warning"></i>
+
+            Quick Actions
+
+        </h4>
+
+        <div class="row">
+
+            <div class="col-lg-3 col-md-4 col-6 mb-3">
+
+                <a href="{{ url_for('student.add_student') }}" class="action-card">
+
+                    <i class="bi bi-person-plus-fill"></i>
+
+                    <span>Add Student</span>
+
+                </a>
+
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-6 mb-3">
+
+                <a href="{{ url_for('student.view_students') }}" class="action-card">
+
+                    <i class="bi bi-people-fill"></i>
+
+                    <span>View Students</span>
+
+                </a>
+
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-6 mb-3">
+
+                <a href="{{ url_for('student.search_student') }}" class="action-card">
+
+                    <i class="bi bi-search"></i>
+
+                    <span>Search Student</span>
+
+                </a>
+
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-6 mb-3">
+
+                <a href="{{ url_for('marks.view_marks_students') }}" class="action-card">
+
+                    <i class="bi bi-journal-check"></i>
+
+                    <span>Manage Marks</span>
+
+                </a>
+
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-6 mb-3">
+
+                <a href="{{ url_for('report.all_reports') }}" class="action-card">
+
+                    <i class="bi bi-file-earmark-text-fill"></i>
+
+                    <span>Reports</span>
+
+                </a>
+
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-6 mb-3">
+
+                <a href="{{ url_for('report.top_performers') }}" class="action-card">
+
+                    <i class="bi bi-trophy-fill"></i>
+
+                    <span>Top Performers</span>
+
+                </a>
+
+            </div>
+            <div class="col-lg-3 col-md-4 col-6 mb-3">
+
+                <a href="{{ url_for('settings.settings') }}" class="action-card">
+
+                    <i class="bi bi-gear-fill"></i>
+
+                    <span>Settings</span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+</div>
+
+<h5>
+    <i class="bi bi-lightning-charge-fill"></i>
+    Quick Actions
+</h5>
+
+</div>
+
+<div class="card-body">
+
+    <a href="{{ url_for('student.add_student') }}" class="btn btn-primary m-2">
+        <i class="bi bi-person-plus-fill"></i>
+        Add Student
+    </a>
+
+    <a href="{{ url_for('student.view_students') }}" class="btn btn-success m-2">
+        <i class="bi bi-people-fill"></i>
+        View Students
+    </a>
+
+    <a href="{{ url_for('marks.view_marks_students') }}" class="btn btn-warning m-2">
+        <i class="bi bi-journal-check"></i>
+        Manage Marks
+    </a>
+
+    <a href="{{ url_for('student.search_student') }}" class="btn btn-info m-2">
+        <i class="bi bi-search"></i>
+        Search Student
+    </a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

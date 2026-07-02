@@ -1,0 +1,158 @@
+@import url("login.css");
+@import url("sidebar.css");
+@import url("dashboard.css");
+@import url("cards.css");
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #edf2f7;
+    margin: 0;
+}
+
+/* ===========================
+   CLASS BUTTONS
+=========================== */
+
+.class-button {
+
+    background: white;
+
+    border-radius: 15px;
+
+    padding: 18px;
+
+    display: flex;
+
+    align-items: center;
+
+    transition: .3s;
+
+    border: 1px solid #e6e6e6;
+
+}
+
+.class-button:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .12);
+
+}
+
+.student-count {
+
+    width: 42px;
+
+    height: 42px;
+
+    border-radius: 50%;
+
+    background: #0d6efd;
+
+    color: white;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-weight: bold;
+
+    font-size: 18px;
+
+}
+
+/* ===========================
+   PAGE TITLE
+=========================== */
+
+.page-title h2 {
+
+    font-size: 42px;
+
+    font-weight: 700;
+
+    color: #222;
+
+}
+
+.page-title p {
+
+    color: #777;
+
+    margin-top: 8px;
+
+    font-size: 17px;
+
+}
+
+/* ===========================
+   SECTION TITLE
+=========================== */
+
+.section-title {
+
+    margin-top: 40px;
+
+    margin-bottom: 25px;
+
+}
+
+.section-title h3 {
+
+    font-size: 32px;
+
+    font-weight: 600;
+
+    color: #222;
+
+}
+
+.title-line {
+
+    width: 70px;
+
+    height: 4px;
+
+    background: #0d6efd;
+
+    border-radius: 20px;
+
+    margin-top: 8px;
+
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+
+    margin-top: 50px;
+
+    padding: 18px 25px;
+
+    background: #ffffff;
+
+    border-top: 1px solid #ddd;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    color: #666;
+
+    font-size: 15px;
+
+    border-radius: 10px;
+
+}
+
+.footer div {
+
+    font-weight: 500;
+
+}

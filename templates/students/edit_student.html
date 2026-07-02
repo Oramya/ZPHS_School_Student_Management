@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Edit Student</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <h1>✏ Edit Student</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        Admission Number
+
+        <br>
+
+        <input type="text" value="{{ student.admission_no }}" readonly>
+
+        <br><br>
+
+        Roll Number
+
+        <br>
+
+        <input type="text" name="roll_no" value="{{ student.roll_no }}" required>
+
+        <br><br>
+
+        Student Name
+
+        <br>
+        <div class="mb-3">
+
+            <label class="form-label">
+                Current Photo
+            </label>
+
+            <br>
+
+            {% if student.photo %}
+
+            <img src="{{ url_for('static', filename='uploads/students/' + student.photo) }}" width="120" height="120"
+                style="border-radius:10px; object-fit:cover; border:2px solid #0d6efd;">
+
+            {% else %}
+
+            <img src="{{ url_for('static', filename='uploads/students/default.png') }}" width="120" height="120"
+                style="border-radius:10px; object-fit:cover; border:2px solid #0d6efd;">
+
+            {% endif %}
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Change Photo
+            </label>
+
+            <input type="file" name="photo" class="form-control" accept="image/*">
+
+        </div>
+
+        <input type="text" name="student_name" value="{{ student.student_name }}" required>
+
+        <br><br>
+
+        Father Name
+
+        <br>
+
+        <input type="text" name="father_name" value="{{ student.father_name }}">
+
+        <br><br>
+
+        Mother Name
+
+        <br>
+
+        <input type="text" name="mother_name" value="{{ student.mother_name }}">
+
+        <br><br>
+
+        Gender
+
+        <br>
+
+        <select name="gender">
+
+            <option value="Male" {% if student.gender=="Male" %}selected{% endif %}>
+                Male
+            </option>
+
+            <option value="Female" {% if student.gender=="Female" %}selected{% endif %}>
+                Female
+            </option>
+
+        </select>
+
+        <br><br>
+
+        Date of Birth
+
+        <br>
+
+        <input type="date" name="dob" value="{{ student.dob }}">
+
+        <br><br>
+
+        Class
+
+        <br>
+
+        <input type="text" name="class_name" value="{{ student.class_name }}">
+
+        <br><br>
+
+        Section
+
+        <br>
+
+        <input type="text" name="section" value="{{ student.section }}">
+
+        <br><br>
+
+        Phone
+
+        <br>
+
+        <input type="text" name="phone" value="{{ student.phone }}">
+
+        <br><br>
+
+        Village
+
+        <br>
+
+        <input type="text" name="village" value="{{ student.village }}">
+
+        <br><br>
+
+        Address
+
+        <br>
+
+        <textarea name="address">{{ student.address }}</textarea>
+
+        <br><br>
+
+        Blood Group
+
+        <br>
+
+        <input type="text" name="blood_group" value="{{ student.blood_group }}">
+
+        <br><br>
+
+        Aadhar
+
+        <br>
+
+        <input type="text" name="aadhar" value="{{ student.aadhar }}">
+
+        <br><br>
+
+        <button type="submit">
+
+            💾 Update Student
+
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="{{ url_for('student.view_students') }}">
+
+        ⬅ Back
+
+    </a>
+
+</body>
+
+</html>

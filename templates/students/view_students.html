@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>View Students</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <h1>📋 All Students</h1>
+
+    <br>
+
+    <a href="{{ url_for('student.add_student') }}">
+        ➕ Add New Student
+    </a>
+
+    &nbsp;&nbsp;&nbsp;
+
+    <a href="{{ url_for('dashboard.dashboard') }}">
+        🏠 Dashboard
+    </a>
+
+    <br><br>
+
+    <table class="table table-striped table-hover align-middle shadow-sm">
+
+        <tr>
+
+            <th>Photo</th>
+
+            <th>Admission No</th>
+
+            <th>Roll No</th>
+
+            <th>Student Name</th>
+
+            <th>Class</th>
+
+            <th>Section</th>
+
+            <th>Phone</th>
+
+            <th>Action</th>
+
+        </tr>
+
+        {% for student in students %}
+
+        <tr>
+
+            <td>
+
+                {% if student.photo %}
+
+                <img src="{{ url_for('static', filename='uploads/students/' + student.photo) }}" width="60" height="60"
+                    style="border-radius:50%; object-fit:cover; border:2px solid #0d6efd;">
+
+                {% else %}
+
+                <img src="{{ url_for('static', filename='uploads/students/default.png') }}" width="60" height="60"
+                    style="border-radius:50%; object-fit:cover; border:2px solid #0d6efd;">
+
+                {% endif %}
+
+            </td>
+
+            <td>{{ student.admission_no }}</td>
+
+            <td>{{ student.roll_no }}</td>
+
+            <td>{{ student.student_name }}</td>
+
+            <td>{{ student.class_name }}</td>
+
+            <td>{{ student.section }}</td>
+
+            <td>{{ student.phone }}</td>
+
+            <td>
+
+                <a href="{{ url_for('student.student_profile', id=student.id) }}">
+                    👁 View
+                </a>
+
+                |
+
+                <a href="{{ url_for('student.edit_student', id=student.id) }}">
+                    ✏ Edit
+                </a>
+
+                |
+
+                <a href="{{ url_for('student.delete_student', id=student.id) }}"
+                    onclick="return confirm('Delete this student?')">
+                    🗑 Delete
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</body>
+
+</html>

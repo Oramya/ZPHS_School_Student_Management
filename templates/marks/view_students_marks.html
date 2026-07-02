@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Student Marks</title>
+</head>
+
+<body>
+
+    <h1>Student Marks Management</h1>
+    <hr>
+
+    <form method="GET">
+
+        <input type="text" name="search" placeholder="Search by Admission No, Roll No or Student Name"
+            value="{{ search }}" style="width:300px; padding:8px;">
+
+        <button type="submit">
+            🔍 Search
+        </button>
+
+        <a href="{{ url_for('marks.view_marks_students') }}">
+            <button type="button">
+                Show All
+            </button>
+        </a>
+
+    </form>
+
+    <br>
+
+    <b>Total Students Found :</b> {{ students|length }}
+
+    <hr>
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+
+            <th>Roll No</th>
+            <th>Name</th>
+            <th>Class</th>
+            <th>Section</th>
+            <th>Marks</th>
+            <th>Total</th>
+            <th>Percentage</th>
+            <th>Grade</th>
+            <th>Result</th>
+            <th>Report</th>
+
+        </tr>
+
+        {% for student in students %}
+
+        <tr>
+
+            <td>{{ student.roll_no }}</td>
+
+            <td>{{ student.student_name }}</td>
+
+            <td>{{ student.class_name }}</td>
+
+            <td>{{ student.section }}</td>
+
+            <td>
+
+                <a href="{{ url_for('marks.add_marks', id=student.id) }}">
+                    📝 Enter / Edit
+                </a>
+
+            </td>
+
+            <td>
+                {{ student.marks.total if student.marks else "-" }}
+            </td>
+
+            <td>
+                {{ student.marks.percentage if student.marks else "-" }}
+            </td>
+
+            <td>
+                {{ student.marks.grade if student.marks else "-" }}
+            </td>
+
+            <td>
+                {{ student.marks.result if student.marks else "-" }}
+            </td>
+            <td>
+
+                {% if student.marks %}
+
+                <a href="{{ url_for('report.report_card', id=student.id) }}">
+
+                    📄 Report Card
+
+                </a>
+
+                {% else %}
+
+                -
+
+                {% endif %}
+
+            </td>
+
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <a href="{{ url_for('dashboard.dashboard') }}">
+        Dashboard
+    </a>
+
+</body>
+
+</html>

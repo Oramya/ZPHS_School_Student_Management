@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Add Student</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <h1>Add New Student</h1>
+    {% if error %}
+    <p style="color:red; font-weight:bold;">
+        {{ error }}
+    </p>
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <input type="text" name="admission_no" placeholder="Admission Number" required>
+
+        <input type="text" name="roll_no" placeholder="Roll Number" required>
+
+        <input type="text" name="student_name" placeholder="Student Name" required>
+
+        <input type="text" name="father_name" placeholder="Father Name">
+
+        <input type="text" name="mother_name" placeholder="Mother Name">
+
+        <select name="gender">
+
+            <option>Male</option>
+
+            <option>Female</option>
+
+        </select>
+
+        <input type="date" name="dob">
+
+        <input type="text" name="class_name" placeholder="Class">
+
+        <input type="text" name="section" placeholder="Section">
+
+        <input type="text" name="phone" placeholder="Phone Number">
+
+        <input type="text" name="village" placeholder="Village">
+
+        <textarea name="address" placeholder="Address"></textarea>
+
+        <input type="text" name="blood_group" placeholder="Blood Group">
+
+        <input type="text" name="aadhar" placeholder="Aadhar Number">
+        <div class="mb-3">
+            <label class="form-label">Student Photo</label>
+
+            <input type="file" name="photo" class="form-control" accept="image/*">
+        </div>
+        <input type="text" name="admission_no" placeholder="Admission Number" required>
+
+        <br><br>
+
+        <button>
+
+            Save Student
+
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="{{ url_for('dashboard.dashboard') }}">
+
+        ⬅ Back to Dashboard
+
+    </a>
+
+</body>
+
+</html>

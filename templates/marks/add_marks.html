@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Enter Marks</title>
+</head>
+
+<body>
+
+    <h1>Enter Student Marks</h1>
+
+    <h2>{{ student.student_name }}</h2>
+
+    <form method="POST">
+
+        Telugu
+
+        <input type="number" name="telugu" value="{{ marks.telugu if marks else 0 }}" required>
+
+        <br><br>
+
+        Hindi
+
+        <input type="number" name="hindi" value="{{ marks.hindi if marks else 0 }}" required>
+
+        <br><br>
+
+        English
+
+        <input type="number" name="english" value="{{ marks.english if marks else 0 }}" required>
+
+        <br><br>
+
+        Maths
+
+        <input type="number" name="maths" value="{{ marks.maths if marks else 0 }}" required>
+
+        <br><br>
+
+        Science
+
+        <input type="number" name="science" value="{{ marks.science if marks else 0 }}" required>
+
+        <br><br>
+
+        Social
+
+        <input type="number" name="social" value="{{ marks.social if marks else 0 }}" required>
+
+        <br><br>
+
+        <button type="submit">
+
+            Save Marks
+
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="{{ url_for('marks.view_marks_students') }}">
+        ⬅ Back
+    </a>
+
+</body>
+
+</html>

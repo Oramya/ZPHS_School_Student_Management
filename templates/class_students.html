@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2 class="mb-4">
+        📚 Class {{ class_name }} Students
+    </h2>
+
+    <table class="table table-bordered table-hover">
+
+        <thead class="table-primary">
+
+            <tr>
+
+                <th>Roll No</th>
+                <th>Admission No</th>
+                <th>Student Name</th>
+                <th>Section</th>
+                <th>Phone</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for student in students %}
+
+            <tr>
+
+                <td>{{ student.roll_no }}</td>
+
+                <td>{{ student.admission_no }}</td>
+
+                <td>{{ student.student_name }}</td>
+
+                <td>{{ student.section }}</td>
+
+                <td>{{ student.phone }}</td>
+
+            </tr>
+
+            {% else %}
+
+            <tr>
+
+                <td colspan="5" class="text-center">
+
+                    No students found.
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}
