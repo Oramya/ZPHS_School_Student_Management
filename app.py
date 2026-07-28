@@ -1,3 +1,5 @@
+import os
+
 from flask import Flask
 from config import Config
 from models import db
@@ -14,7 +16,7 @@ app = Flask(__name__)
 
 app.config["UPLOAD_FOLDER"] = "static/uploads/students"
 app.config.from_object(Config)
-app.secret_key = "zphs_secret_key"
+app.secret_key =  os.environ.get("SECRET_KEY", "zphs_secret_key")
 
 db.init_app(app)
 
@@ -33,4 +35,7 @@ if __name__ == "__main__":
     print(app.url_map)
 
     app.run(host="0.0.0.0", port=5000, debug=True)
- 
+app.config["SECRET_KEY"] = os.environ.get(
+    "SECRET_KEY",
+    "zphs_secret_key"
+) 
